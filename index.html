@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDocs | Mühendislik Notları</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav id="navbar">
+        <div class="nav-header">
+            <span class="dot"></span>
+            <header>DevDocs v1.0</header>
+        </div>
+        <ul>
+            <li><a class="nav-link" href="#giris">Giriş</a></li>
+            <li><a class="nav-link" href="#c_dili">C: Gömülü Sistemler</a></li>
+            <li><a class="nav-link" href="#cpp_dili">C++: Nesne Yönelimli</a></li>
+            <li><a class="nav-link" href="#python_dili">Python: Siber Güvenlik</a></li>
+            <li><a class="nav-link" href="#karsilastirma">Karşılaştırma Tablosu</a></li>
+        </ul>
+    </nav>
+    <main id="main-doc">
+        <section class="main-section" id="giris">
+            <header>Giriş</header>
+            <p>Bu dökümantasyon, bir bilgisayar mühendisinin yolculuğunda kullandığı temel programlama dillerini ve
+                teknik notlarını içerir. <strong>Gömülü sistemlerden</strong><strong> siber güvenliğe</strong> kadar
+                geniş bir yelpazeyi kapsar.</p>
+        </section>
+        <section class="main-section" id="c_dili">
+            <header>C: Gömülü Sistemler</header>
+            <p>C dili, donanıma doğrudan erişim sağladığı için gömülü sistemlerin ana dilidir. Aşağıda basit bir LED
+                yakma mantığı örneği verilmiştir:</p>
+            <div class="code-block">
+                <span class="lang">C</span>
+                <code>
+<span class="keyword">#include</span> &lt;avr/io.h&gt;<br>
+<span class="comment">// Port B'nin 5. pinini çıkış yap ve yak</span><br>
+<span class="type">int</span> <span class="func">main</span>() {<br>
+&nbsp;&nbsp;DDRB |= (1 << PB5);<br>
+&nbsp;&nbsp;PORTB |= (1 << PB5);<br>
+&nbsp;&nbsp;<span class="keyword">while</span>(1);<br>
+}
+                </code>
+            </div>
+        </section>
+        <section class="main-section" id="cpp_dili">
+            <header>C++: Nesne Yönelimli</header>
+            <p>C++, C'nin gücünü nesne yönelimli programlama (OOP) ile birleştirir. Büyük çaplı sistem yazılımlarında
+                tercih edilir.</p>
+            <ul>
+                <li>Sınıflar ve Nesneler</li>
+                <li>Kalıtım (Inheritance)</li>
+                <li>Polimorfizm</li>
+            </ul>
+        </section>
+        <section class="main-section" id="python_dili">
+            <header>Python: Siber Güvenlik</header>
+            <p>Python, siber güvenlik dünyasında otomasyon ve araç geliştirme için en çok kullanılan dildir. İşte basit
+                bir port tarama mantığı:</p>
+            <div class="code-block">
+                <span class="lang">Python</span>
+                <code>
+<span class="keyword">import</span> socket<br>
+<br>
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)<br>
+target = <span class="string">"127.0.0.1"</span><br>
+port = <span class="number">80</span><br>
+<br>
+<span class="keyword">if</span> s.connect_ex((target, port)) == <span class="number">0</span>:<br>
+&nbsp;&nbsp;<span class="func">print</span>(<span class="string">"Port açık!"</span>)
+                </code>
+            </div>
+        </section>
+        <section class="main-section" id="karsilastirma">
+            <header>Karşılaştırma Tablosu</header>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dil</th>
+                        <th>Hız</th>
+                        <th>Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>C</td>
+                        <td>Çok Hızlı</td>
+                        <td>Gömülü Sistemler,Kernel</td>
+                    </tr>
+                    <tr>
+                        <td>C++</td>
+                        <td>Hızlı</td>
+                        <td>Oyun Motorları, Sistemler</td>
+                    </tr>
+                    <tr>
+                        <td>Python</td>
+                        <td>Yavaş</td>
+                        <td>Yapay Zeka, Güvenlik</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+</body>
+
+</html>

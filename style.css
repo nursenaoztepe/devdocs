@@ -1,0 +1,161 @@
+/* Değişkenleri burada tanımladığında, bu değişkenler projenin her yerinden erişilebilir hale gelir.  */
+/* Theme variables */
+:root {
+    --bg: #0d1117;
+    --nav-bg: #161b22;
+    --text: #c9d1d9;
+    --accent: #58a6ff;
+    --code-bg: #010409;
+    --border: #30363d;
+    --keyword: #ff7b72;
+    --func: #d2a8ff;
+    --string: #a5d6ff;
+}
+html {
+    scroll-behavior: smooth; /*Linke basınca zıplamak yerine yumuşak scroll olur.*/
+}
+*{
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    line-height: 1.6;
+}
+.keyword { color: var(--keyword); }
+.func { color: var(--func); }
+.string { color: var(--string); }
+.comment { color: #8b949e; }
+.type { color: #79c0ff; }
+.number { color: #ffa657; }
+#navbar {
+    width: 280px;
+    height: 100vh; /*ekran yüksekliğinin %100'ü*/
+    background-color: var(--nav-bg);
+    border-right: 1px solid var(--border);
+    position: fixed; /*Navbar sabit kalır.*/
+    overflow-y: auto; /*Menü uzun olursa: scroll çıkar.*/
+}
+.nav-header {
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    background-color: var(--accent);
+    border-radius: 50%; /*Yuvarlak yapar.*/
+}
+
+#navbar header {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+#navbar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-link {
+    display: block;
+    padding: 15px 30px;
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 1px solid var(--border); /*Her link arasında çizgi.*/
+    transition: 0.2s; /*Hover animasyonu.*/
+}
+
+.nav-link:hover { /*Mouse gelince çalışır.*/
+    background-color: #21262d;
+    color: var(--accent);
+    padding-left: 35px;
+}
+.nav-link.active {
+    background-color: #21262d;
+    color: var(--accent);
+    border-left: 3px solid var(--accent);
+}
+
+/* Ana İçerik */
+#main-doc {
+    margin-left: 280px;
+    padding: 50px 80px;
+    width: 100%;
+}
+
+.main-section {
+    margin-bottom: 60px;
+}
+
+.main-section header {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent); /*Her bölüm başlığına küçük bir vurgu ekleyebiliriz.*/
+    padding-left: 10px;
+}
+
+/* Kod Bloğu Tasarımı */
+.code-block {
+    background-color: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 25px;          /* İç boşluğu artırdık */
+    position: relative; /*İçindeki .lang elementi için.*/
+    font-family: 'Fira Code', monospace; /*Programcı fontu.*/
+    margin: 25px 0;         /* Diğer elementlerle mesafesini açtık */
+    transition: 0.25s;
+}
+.code-block:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    /*Kod bloğu hover olunca hafif yükselir.*/
+}
+
+.lang {
+    position: absolute;
+    top: 5px;
+    right: 15px; /*Sağ üst köşe*/
+    font-size: 0.8rem;
+    color: #8b949e;
+}
+
+/* Kod Bloğu İçeriği Güncellemesi */
+code {
+    font-size: 1.05rem;     /* Yazı boyutunu biraz büyüttük (varsayılan genelde 0.9rem'dir) */
+    line-height: 1.7;       /* Satır aralığını açarak kodların birbirine girmesini engelledik */
+    letter-spacing: 0.2px;  /* Harfler arasına çok hafif boşluk ekledik */
+    tab-size: 4;            /* Tab boşluklarını standart 4 birim yaptık */
+    white-space: pre-wrap;  /* Uzun kod satırlarının taşmak yerine alt satıra geçmesini sağlar */
+}
+/* Tablo Tasarımı */
+table {
+    width: 100%;
+    border-collapse: collapse; /*Çift borderları kaldırır.*/
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th { background-color: var(--nav-bg); }
+
+/* Mobil Uyumluluk */
+@media (max-width: 850px) {
+    body { flex-direction: column; } /*Yatay layout → dikey olur.*/
+    #navbar { width: 100%; height: auto; position: relative; border-right: none; }
+    #main-doc { margin-left: 0; padding: 20px; }
+}
+
